@@ -1,0 +1,18 @@
+body{
+  background-color: #272727;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#wave-gif {
+  width: 200px;
+  height: 200px;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
