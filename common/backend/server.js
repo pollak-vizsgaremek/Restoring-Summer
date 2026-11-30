@@ -6,7 +6,7 @@ import db from './config/db.js';
 
 
 import userRouter from './routes/user.js';
-import router from './routes/user.js';
+import regRouter from './routes/register.js';
 
 dotenv.config();
 
@@ -16,6 +16,7 @@ const PORT = process.env.PORT || 3200;
 app.use(cors());
 app.use(express.json());
 app.use('/api/users', userRouter);
+app.use('/api/reg', regRouter);
 
 /*Ez itt egy test és nem is kell többnek lennie, ez így szép*/
 
