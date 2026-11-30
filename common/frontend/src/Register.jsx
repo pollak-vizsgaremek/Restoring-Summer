@@ -11,7 +11,8 @@ const Register = () => {
         <p><b>Username</b></p>
         <input type="text" placeholder="GameCreator01"/><br/><br/>
         <p><b>Password</b></p>
-        <input type="password" placeholder="securepassword123"/>
+        <input type="password" placeholder="securepassword123"/><br/><br/><br/>
+        <button type="submit">Register</button>
         
       </form>
     </div>
