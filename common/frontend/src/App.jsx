@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import './App.css'
+import Register from './Register'
+import Login from './Login'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -10,17 +12,10 @@ function App() {
         <h1>hi</h1>
         <img src="https://media.tenor.com/FBjJTyS789wAAAAi/noob-roblox.gif" alt="wave.gif" id="wave-gif"/>
       </div>
-      <div id="register-card">
-        <h1>Register</h1>
-        <form id="register-form">
-          <p><b>Email address</b></p>
-          <input type="email" placeholder="example@example.com"/><br/><br/>
-          <p><b>Username</b></p>
-          <input type="text" placeholder="GameCreator01"/><br/><br/>
-          <p><b>Password</b></p>
-          <input type="password" placeholder="securepassword123"/>
-        </form>
-      </div>
+      {/* remélem az id-vel problémázik a két css, hiába van megadva, hogy a login a login.css-t használja, és a register a register.css-t használja */}
+      <Register />
+      <br/>
+      <Login />
     </>
   )
 }
