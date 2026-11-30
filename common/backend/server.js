@@ -23,7 +23,7 @@ app.get("/api/test", async (req, res) => {
     try{
         const [rows] = await db.query('SELECT 1+1 AS result');
 
-        const dbstat = rows[0].result2 == 2
+        const dbstat = rows[0].result == 2
 
         res.json({status: 'OK', dbConnection: true, Result: "minden működik faszán" + " db status: " + dbstat })
     }
