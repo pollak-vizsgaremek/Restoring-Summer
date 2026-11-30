@@ -1,4 +1,6 @@
 body{
+  display: flex;
+  justify-content: center;
   background-color: #272727;
   color: white;
   font-family: Arial, sans-serif;
@@ -9,7 +11,18 @@ body{
   height: 200px;
 }
 
-#app {
+#register-card {
+  background-color: #333;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  border: 1px solid #888;
+  box-shadow: 0px 0px 16px #FECB16;
+  padding: 20px;
+  margin: 20px;
+}
+
+#greetings {
   display: flex;
   flex-direction: column;
   align-items: center;
