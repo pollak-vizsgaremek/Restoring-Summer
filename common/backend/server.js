@@ -4,6 +4,10 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import db from './config/db.js';
 
+
+import userRouter from './routes/user.js';
+import router from './routes/user.js';
+
 dotenv.config();
 
 const app = express();
@@ -11,13 +15,17 @@ const PORT = process.env.PORT || 3200;
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/users', userRouter);
 
+/*Ez itt egy test és nem is kell többnek lennie, ez így szép*/
 
-app.get("/apitest", async (req, res) => {
+app.get("/api/test", async (req, res) => {
     try{
         const [rows] = await db.query('SELECT 1+1 AS result');
 
-        res.json({status: 'OK', dbConnection: true, testResult: "minden működik faszán"})
+        const dbstat = rows[0].result2 == 2
+
+        res.json({status: 'OK', dbConnection: true, Result: "minden működik faszán" + " db status: " + dbstat })
     }
     catch(error){
         console.log(error);
