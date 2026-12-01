@@ -4,8 +4,6 @@ import Register from './Register'
 import Login from './Login'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
       <div id="greetings">
