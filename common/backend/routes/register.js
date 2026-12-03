@@ -1,6 +1,13 @@
 import express from 'express';
 import bcrypt from 'bcrypt';
 import db from '../config/db.js';
+import {
+    authCookieName,
+    clearAuthCookie,
+    createAuthToken,
+    getAuthCookieOptions,
+    requireAuth,
+} from '../auth.js';
 
 const router = express.Router();
 const rounds = 10;
@@ -29,28 +36,58 @@ router.post('/', async (req, res) => {
 /*login: őszintén amikor ezt a kódot írtam nem volt ötletem milyen jó lett*/
 router.post('/login', async (req, res) => {
     try {
-        const {email, password } = req.body;
-        const [users] = await db.query("SELECT * FROM `user` WHERE email = ?", [email]);
+        const { email, password } = req.body;
+        if (typeof email !== 'string' || typeof password !== 'string') {
+            return res.status(400).json({ message: 'Email and password are required.' });
+        }
 
-        if (users.length === 0) {
+        const [users] = await db.query(
+            "SELECT `id`, `username`, `email`, `password` FROM `user` WHERE `email` = ?",
+            [email],
+        );
+
+        if (users.length === 0 || !(await bcrypt.compare(password, users[0].password))) {
             return res.status(401).json({ message: "Invalid email or password" });
         }
 
         const user = users[0];
-        const isMatch = await bcrypt.compare(password, user.password);
+        const token = createAuthToken(user);
 
-        if (isMatch) {
-            res.json({ message: "Logged in!" });
-        } else {
-            res.status(401).json({ message: "Invalid email or password" });
-        }
+        res.cookie(authCookieName, token, getAuthCookieOptions());
+        return res.json({
+            message: "Logged in!",
+            user: { id: user.id, username: user.username, email: user.email },
+        });
 
     } catch (error) {
         console.error(error);
-        res.status(500).json({ error: error.message });
+        return res.status(500).json({ message: 'Internal server error.' });
     }
 });
 
+router.get('/me', requireAuth, async (req, res) => {
+    try {
+        const [users] = await db.query(
+            "SELECT `id`, `username`, `email` FROM `user` WHERE `id` = ?",
+            [req.auth.userId],
+        );
+
+        if (users.length === 0) {
+            clearAuthCookie(res);
+            return res.status(401).json({ message: 'Authentication required.' });
+        }
+
+        return res.json({ user: users[0] });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: 'Internal server error.' });
+    }
+});
+
+router.post('/logout', (req, res) => {
+    clearAuthCookie(res);
+    return res.json({ message: 'Logged out.' });
+});
 
 
 export default router;

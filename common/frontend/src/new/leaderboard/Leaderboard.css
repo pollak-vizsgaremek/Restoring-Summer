@@ -1,0 +1,18 @@
+.leaderboard-page {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background:
+    radial-gradient(ellipse at center, rgba(254, 203, 22, 0.08), transparent 55%),
+    #272727;
+  color: #fff;
+  text-align: center;
+}
+
+.leaderboard-page h1 {
+  margin: 0;
+  color: #fecb16;
+  font-size: clamp(32px, 6vw, 56px);
+  letter-spacing: -0.06em;
+}

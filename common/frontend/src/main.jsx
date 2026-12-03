@@ -1,10 +1,23 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './App.css'
-import App from './App.jsx'
+import Games from './new/games/Games.jsx'
+import Home from './new/Home.jsx'
+import Profile from './new/profile/Profile.jsx'
+import Leaderboard from './new/leaderboard/Leaderboard.jsx'
+
+const pages = {
+  '/': Home,
+  '/games': Games,
+  '/profile': Profile,
+  '/leaderboards': Leaderboard,
+}
+
+const path = window.location.pathname.replace(/\/+$/, '') || '/'
+const Page = pages[path] || Home
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <Page />
   </StrictMode>,
 )

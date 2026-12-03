@@ -12,8 +12,13 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3200;
+const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 
-app.use(cors());
+if (!process.env.JWT_SECRET || Buffer.byteLength(process.env.JWT_SECRET) < 32) {
+    throw new Error('JWT_SECRET must be set to at least 32 bytes.');
+}
+
+app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
 app.use(express.json());
 app.use('/api/users', userRouter);
 app.use('/api/reg', regRouter);

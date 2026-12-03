@@ -12,6 +12,7 @@ const Login = () => {
     try {
       const response = await fetch('/api/reg/login', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },
