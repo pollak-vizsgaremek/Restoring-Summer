@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './App.css'
 import Games from './new/games/Games.jsx'
+import Game from './new/games/Game.jsx'
 import Home from './new/Home.jsx'
 import Profile from './new/profile/Profile.jsx'
 import Leaderboard from './new/leaderboard/Leaderboard.jsx'
@@ -9,6 +10,7 @@ import Leaderboard from './new/leaderboard/Leaderboard.jsx'
 const pages = {
   '/': Home,
   '/games': Games,
+  '/game': Game,
   '/profile': Profile,
   '/leaderboards': Leaderboard,
 }

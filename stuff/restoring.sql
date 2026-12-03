@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 05:32 PM
+-- Generation Time: Dec 03, 2026 at 05:44 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -24,38 +24,53 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `user`
+-- Table structure for table `game`
 --
 
-CREATE TABLE `user` (
+CREATE TABLE `game` (
   `id` int(11) NOT NULL,
-  `username` varchar(64) NOT NULL,
-  `display_name` varchar(64) DEFAULT NULL,
-  `email` varchar(320) NOT NULL,
-  `password` varchar(256) NOT NULL,
-  `is_suspended` tinyint(1) DEFAULT 0,
-  `is_admin` tinyint(1) DEFAULT 0
+  `title` varchar(64) NOT NULL,
+  `path` text NOT NULL,
+  `author_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `game`
+--
+
+INSERT INTO `game` (`id`, `title`, `path`, `author_id`) VALUES
+(1, 'Postah', 'gamespostahindex.html', 7);
 
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `user`
+-- Indexes for table `game`
 --
-ALTER TABLE `user`
-  ADD PRIMARY KEY (`id`);
+ALTER TABLE `game`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_authorid` (`author_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT for table `user`
+-- AUTO_INCREMENT for table `game`
 --
-ALTER TABLE `user`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `game`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `game`
+--
+ALTER TABLE `game`
+  ADD CONSTRAINT `fk_authorid` FOREIGN KEY (`author_id`) REFERENCES `user` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 import db from './config/db.js';
 
 
-import userRouter from './routes/user.js';
+import userRouter from './routes/users.js';
 import regRouter from './routes/register.js';
 
 dotenv.config();
