@@ -9,7 +9,8 @@ const pool = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     waitForConnection: true,
-    connectionLimit: 10
+    connectionLimit: 10,
+	allowPublicKeyRetrieval: true
 });
 
 export default pool;

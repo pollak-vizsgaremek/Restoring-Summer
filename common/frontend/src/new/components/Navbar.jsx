@@ -1,16 +1,38 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import logo from '../../../../../project_assets/logo.png'
 import './Navbar.css'
+import { isLoggedIn } from '../../main.jsx'
 
 const navigationItems = [
   { label: 'Home', href: '/', id: 'home' },
   { label: 'Games', href: '/games', id: 'games' },
-  { label: 'Profile', href: '/profile', id: 'profile' },
+  { label: 'Profile', href: '/profile', id: 'profile', auth: true },
   { label: 'Leaderboards', href: '/leaderboards', id: 'leaderboards' },
 ]
 
+async function logout() {
+  try {
+    await fetch('/api/reg/logout', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+    }).then((response) => {
+      window.location.href = '/'
+    })
+  } catch (error) {
+    console.error('Error during logout:', error)
+  }
+}
+
 function Navbar({ activePage = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [loggedIn, setLoggedIn] = useState(false)
+
+  useEffect(() => {
+    isLoggedIn().then(setLoggedIn)
+  }, [])
 
   return (
     <header className="navbar">
@@ -40,7 +62,7 @@ function Navbar({ activePage = 'home' }) {
           className={`navbar__links${menuOpen ? ' is-open' : ''}`}
           aria-label="Main navigation"
         >
-          {navigationItems.map((item) => (
+          {navigationItems.filter((item) => !item.auth || loggedIn).map((item) => (
             <a
               key={item.id}
               className={`navbar__link${activePage === item.id ? ' is-active' : ''}`}
@@ -51,6 +73,19 @@ function Navbar({ activePage = 'home' }) {
               {item.label}
             </a>
           ))}
+          {loggedIn && (
+            <a
+              className={`navbar__link${activePage === 'login' ? ' is-active' : ''}`}
+              href="#"
+              aria-current={activePage === 'login' ? 'page' : undefined}
+              onClick={async() => {
+                await logout();
+                setMenuOpen(false);
+              }}
+            >
+              Logout
+            </a>
+          )}
         </nav>
       </div>
     </header>

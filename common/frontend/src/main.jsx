@@ -12,11 +12,26 @@ const pages = {
   '/games': Games,
   '/game': Game,
   '/profile': Profile,
+  '/login': Home,
+  '/logout': Home,
   '/leaderboards': Leaderboard,
 }
 
 const path = window.location.pathname.replace(/\/+$/, '') || '/'
 const Page = pages[path] || Home
+
+export async function isLoggedIn() {
+  try {
+    const response = await fetch('/api/users/me', {
+      method: 'GET',
+      credentials: 'include',
+    })
+
+    return response.ok
+  } catch {
+    return false
+  }
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
