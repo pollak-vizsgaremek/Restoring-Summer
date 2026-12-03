@@ -8,6 +8,10 @@ function Games() {
       <Navbar activePage="games" />
       <div id="games-page">
         <h1><a href="/games/1">Postah</a></h1>
+
+
+          <iframe src="public/postah/index.html" frameborder="0" width="1024" height="540"></iframe>
+
       </div>
     </>
   )
